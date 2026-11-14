@@ -40,6 +40,9 @@ public sealed class AppItem
     /// <summary>排序，小的在前。</summary>
     public int Sort { get; set; }
 
+    /// <summary>被下载次数，软件页按它从高到低排；只增不减。</summary>
+    public int Downloads { get; set; }
+
     /// <summary>下架后桌面端不显示，但记录还留着。</summary>
     public bool Enabled { get; set; } = true;
 

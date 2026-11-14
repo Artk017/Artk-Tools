@@ -22,6 +22,7 @@ namespace NovaServer;
 internal sealed class GitHubPublisher
 {
     private const string StateFileName = ".publish-state.json";
+    private const string StatusFileName = ".publish-status.json";
     private const string CatalogName = "catalog.json";
 
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
@@ -55,6 +56,18 @@ internal sealed class GitHubPublisher
         {
             _http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
+
+        LoadStatus();
+    }
+
+    /// <summary>上次发布的结果，存在 data/.publish-status.json，重启后界面还能看到「上次发布」。</summary>
+    private sealed class PublishStatus
+    {
+        public DateTimeOffset? LastPublishedAt { get; set; }
+
+        public string LastUploaded { get; set; } = string.Empty;
+
+        public string LastError { get; set; } = string.Empty;
     }
 
     // ── 配置解析 ────────────────────────────────────────────────────────
@@ -349,6 +362,7 @@ internal sealed class GitHubPublisher
         }
 
         await _gate.WaitAsync(token).ConfigureAwait(false);
+        DateTimeOffset startedAt = DateTimeOffset.Now;
 
         try
         {
@@ -380,10 +394,14 @@ internal sealed class GitHubPublisher
             if (changed.Count == 0)
             {
                 _lastError = string.Empty;
+                SaveStatus();
                 Console.WriteLine("[发布] 数据没有变化，不用上传");
                 ServerLog.Info("自动发布：数据没有变化，不用上传");
                 return (true, "数据没有变化，不用上传");
             }
+
+            ServerLog.Info($"开始发布 {changed.Count} 个有变化的文件到 {owner}/{repo} @ {tag}："
+                           + string.Join("、", changed.Select(c => c.Asset)));
 
             (long releaseId, string releaseError) = await EnsureReleaseAsync(owner, repo, tag, token).ConfigureAwait(false);
 
@@ -414,8 +432,11 @@ internal sealed class GitHubPublisher
             _lastPublishedAt = DateTimeOffset.Now;
             _lastError = string.Empty;
             _lastUploaded = string.Join("、", uploaded);
+            SaveStatus();
 
-            string message = $"已上传 {uploaded.Count} 个文件到 {owner}/{repo} @ {tag}：{_lastUploaded}";
+            double seconds = (DateTimeOffset.Now - startedAt).TotalSeconds;
+            string message = $"已上传 {uploaded.Count} 个文件到 {owner}/{repo} @ {tag}：{_lastUploaded}"
+                             + $"（用时 {seconds:0.0} 秒）";
             Console.WriteLine("[发布] " + message);
             ServerLog.Success("自动发布：" + message);
 
@@ -438,6 +459,7 @@ internal sealed class GitHubPublisher
     private (bool Ok, string Message) Fail(string message)
     {
         _lastError = message;
+        SaveStatus();
         Console.WriteLine("[发布] 失败：" + message);
         ServerLog.Error("发布失败：" + message);
         return (false, message);
@@ -685,6 +707,62 @@ internal sealed class GitHubPublisher
         catch (Exception ex)
         {
             Console.WriteLine($"[发布] 写状态失败（下次会重发一遍）：{ex.Message}");
+        }
+    }
+
+    // ── 上次发布结果（持久化，重启后不丢） ────────────────────────────────
+
+    private string StatusPath => Path.Combine(_dataDir, StatusFileName);
+
+    private void LoadStatus()
+    {
+        try
+        {
+            if (!File.Exists(StatusPath))
+            {
+                return;
+            }
+
+            PublishStatus? status = JsonSerializer.Deserialize<PublishStatus>(File.ReadAllText(StatusPath), Json);
+
+            if (status is null)
+            {
+                return;
+            }
+
+            _lastPublishedAt = status.LastPublishedAt;
+            _lastUploaded = status.LastUploaded ?? string.Empty;
+            _lastError = status.LastError ?? string.Empty;
+
+            if (_lastPublishedAt is { } last)
+            {
+                ServerLog.Info($"上次发布：{last:yyyy-MM-dd HH:mm:ss}"
+                               + (_lastUploaded.Length > 0 ? $" · {_lastUploaded}" : string.Empty)
+                               + (_lastError.Length > 0 ? $" · 上次失败：{_lastError}" : string.Empty));
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[发布] 读上次发布记录失败（忽略）：{ex.Message}");
+        }
+    }
+
+    private void SaveStatus()
+    {
+        try
+        {
+            var status = new PublishStatus
+            {
+                LastPublishedAt = _lastPublishedAt,
+                LastUploaded = _lastUploaded,
+                LastError = _lastError,
+            };
+
+            File.WriteAllText(StatusPath, JsonSerializer.Serialize(status, Json));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[发布] 写上次发布记录失败（界面重开后看不到上次结果）：{ex.Message}");
         }
     }
 }

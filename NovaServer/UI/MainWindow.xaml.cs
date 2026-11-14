@@ -521,7 +521,7 @@ public sealed partial class MainWindow : Window
 
     private static LogRow MakeRow(LogEntry entry) => new()
     {
-        TimeText = entry.Time.ToString("HH:mm:ss"),
+        TimeText = entry.Time.ToString("yyyy-MM-dd HH:mm:ss"),
         LevelText = entry.Level switch
         {
             LogLevel.Success => "成功",
@@ -655,8 +655,6 @@ public sealed partial class MainWindow : Window
             _tray?.ShowBalloon("Artk Server 仍在后台运行",
                 "双击托盘图标可以重新打开界面，右键菜单可以退出。");
         }
-
-        ServerLog.Info("窗口已隐藏到托盘，清单服务继续在后台运行");
     }
 
     private void OnTrayOpen()
@@ -680,7 +678,6 @@ public sealed partial class MainWindow : Window
             }
 
             Activate();
-            ServerLog.Info("已把窗口重新拉到前台");
         });
     }
 

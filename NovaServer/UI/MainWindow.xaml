@@ -170,7 +170,7 @@
                                         <DataTemplate>
                                             <Grid ColumnSpacing="10" Padding="0,5">
                                                 <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="62" />
+                                                    <ColumnDefinition Width="150" />
                                                     <ColumnDefinition Width="40" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>

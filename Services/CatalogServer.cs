@@ -39,6 +39,9 @@ public sealed class AppDto
 
     public int Sort { get; set; }
 
+    /// <summary>被下载次数，软件页按它从高到低排。</summary>
+    public int Downloads { get; set; }
+
     public bool Enabled { get; set; } = true;
 
     public DateTimeOffset UpdatedAt { get; set; }
@@ -218,6 +221,28 @@ public static class CatalogServer
         return string.IsNullOrWhiteSpace(body)
             ? app
             : JsonSerializer.Deserialize<AppDto>(body, Json) ?? app;
+    }
+
+    /// <summary>下载成功后上报一次，服务器把这款软件的下载次数 +1（用于软件页排序）。失败不打扰用户。</summary>
+    public static async Task ReportDownloadAsync(string? id, CancellationToken token = default)
+    {
+        if (string.IsNullOrWhiteSpace(id) || !Configured)
+        {
+            return;
+        }
+
+        try
+        {
+            using var request = new HttpRequestMessage(
+                HttpMethod.Post, $"{NormalizeUrl(Url)}/api/apps/{id}/downloads");
+            ApplyKey(request);
+
+            using HttpResponseMessage response = await Client.SendAsync(request, token).ConfigureAwait(false);
+        }
+        catch (Exception)
+        {
+            // 统计失败不影响下载本身
+        }
     }
 
     public static async Task DeleteAsync(string id, CancellationToken token = default)

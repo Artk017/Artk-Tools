@@ -45,6 +45,9 @@ public sealed class AppEntry
     /// <summary>排序，小的在前。</summary>
     public int Sort { get; init; }
 
+    /// <summary>被下载次数；软件页按它从高到低排，相同时再看 Sort。</summary>
+    public int Downloads { get; init; }
+
     /// <summary>备注（管理界面用）。</summary>
     public string? Note { get; init; }
 
@@ -234,6 +237,7 @@ public static class AppCatalog
         SizeHint = entry.SizeHint,
         Note = entry.Note,
         Sort = entry.Sort,
+        Downloads = entry.Downloads,
         Enabled = true,
     };
 
@@ -258,5 +262,6 @@ public static class AppCatalog
         SizeHint = dto.SizeHint,
         Note = dto.Note,
         Sort = dto.Sort,
+        Downloads = dto.Downloads,
     };
 }

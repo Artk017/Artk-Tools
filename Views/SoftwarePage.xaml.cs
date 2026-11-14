@@ -92,7 +92,11 @@ public sealed partial class SoftwarePage : Page
 
         _all.Clear();
 
-        foreach (AppEntry entry in AppCatalog.All)
+        // 按下载次数从高到低排；次数相同再按清单里的 Sort、名称，保证顺序稳定
+        foreach (AppEntry entry in AppCatalog.All
+            .OrderByDescending(entry => entry.Downloads)
+            .ThenBy(entry => entry.Sort)
+            .ThenBy(entry => entry.Name, StringComparer.Ordinal))
         {
             _all.Add(new SoftwareItem(entry));
         }
@@ -819,6 +823,9 @@ public sealed class SoftwareItem : INotifyPropertyChanged
             PrimaryText = "运行安装包";
             FolderVisibility = Visibility.Visible;
             StatusText = $"已下载 {Path.GetFileName(path)} · 正在准备安装…";
+
+            // 下载次数上报给服务器，软件页下次加载时据此排序；失败也不影响当前流程
+            _ = CatalogServer.ReportDownloadAsync(_entry.Id);
         }
         catch (OperationCanceledException)
         {

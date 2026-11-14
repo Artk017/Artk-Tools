@@ -141,6 +141,29 @@ public sealed class CatalogStore
         }
     }
 
+    /// <summary>客户端下载成功后上报一次：次数 +1，用于软件页按热度排序。</summary>
+    public async Task<AppItem?> IncrementDownloadsAsync(string id)
+    {
+        await _gate.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            AppItem? item = _data.Items.FirstOrDefault(a => a.Id == id);
+            if (item is null)
+            {
+                return null;
+            }
+
+            item.Downloads++;
+            item.UpdatedAt = DateTimeOffset.Now;
+            await PersistLockedAsync().ConfigureAwait(false);
+            return item;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
     public async Task<bool> DeleteAsync(string id)
     {
         await _gate.WaitAsync().ConfigureAwait(false);

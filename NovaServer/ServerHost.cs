@@ -150,7 +150,10 @@ internal sealed class ServerHost
     {
         await DataSync.EnsureAsync(_store.FilePath, _config, refreshData);
         _store.Initialize();
-        ServerLog.Info($"数据准备完成：{Path.GetDirectoryName(_store.FilePath)}");
+
+        CatalogFile data = await _store.ReadAsync();
+        ServerLog.Success($"数据准备完成：{data.Items.Count} 款软件（清单 v{data.Version}）"
+                          + $"· 数据文件 {_store.FilePath}");
     }
 
     /// <summary>建 Kestrel 应用（接口 + 配置接口）。只建一次。</summary>
@@ -183,7 +186,8 @@ internal sealed class ServerHost
     public async Task StartAsync()
     {
         await BuildApp().StartAsync();
-        ServerLog.Success($"清单服务已启动：http://localhost:{_config.Port}");
+        ServerLog.Success($"清单服务已启动：监听 0.0.0.0:{_config.Port}"
+                          + $"（本机 http://localhost:{_config.Port}）");
     }
 
     public async Task StopAsync()
@@ -276,7 +280,8 @@ internal sealed class ServerHost
             CatalogFile data = await store.ReadAsync();
             var list = data.Items
                 .Where(a => a.Enabled)
-                .OrderBy(a => a.Sort)
+                .OrderByDescending(a => a.Downloads)
+                .ThenBy(a => a.Sort)
                 .ThenBy(a => a.Name, StringComparer.Ordinal)
                 .ToList();
 
@@ -291,7 +296,10 @@ internal sealed class ServerHost
             }
 
             CatalogFile data = await store.ReadAsync();
-            return Results.Ok(data.Items.OrderBy(a => a.Sort).ToList());
+            return Results.Ok(data.Items
+                .OrderByDescending(a => a.Downloads)
+                .ThenBy(a => a.Sort)
+                .ToList());
         });
 
         app.MapGet("/api/apps/{id}", async (string id, HttpContext ctx) =>
@@ -317,7 +325,8 @@ internal sealed class ServerHost
 
             var apps = data.Items
                 .Where(a => a.Enabled)
-                .OrderBy(a => a.Sort)
+                .OrderByDescending(a => a.Downloads)
+                .ThenBy(a => a.Sort)
                 .ThenBy(a => a.Name, StringComparer.Ordinal)
                 .ToList();
 
@@ -385,6 +394,25 @@ internal sealed class ServerHost
 
             bool removed = await store.DeleteAsync(id);
             return removed ? Results.NoContent() : Results.NotFound(new { error = "没有这款软件" });
+        });
+
+        app.MapPost("/api/apps/{id}/downloads", async (string id, HttpContext ctx) =>
+        {
+            if (!KeyOk(ctx))
+            {
+                return Denied();
+            }
+
+            AppItem? item = await store.IncrementDownloadsAsync(id);
+
+            if (item is not null)
+            {
+                ServerLog.Info($"下载统计：{item.Name} 已被下载 {item.Downloads} 次");
+            }
+
+            return item is null
+                ? Results.NotFound(new { error = "没有这款软件" })
+                : Results.Ok(new { id = item.Id, downloads = item.Downloads });
         });
 
         app.MapPost("/api/apps/bulk", async (List<AppItem> items, HttpContext ctx) =>

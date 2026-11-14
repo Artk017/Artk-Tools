@@ -1,4 +1,4 @@
-﻿# 打包安装包（Artk Tools）
+﻿﻿# 打包安装包（Artk Tools）
 #
 # 用法：在仓库根目录执行
 #     powershell -ExecutionPolicy Bypass -File build-installer.ps1
