@@ -66,7 +66,7 @@ public static class AppUpdater
             if (manifest?.Setup is null)
             {
                 // 所有地址都拿不到清单：让调用方区分「网络失败」和「已是最新」
-                throw new HttpRequestException("获取版本清单失败，请检查网络后重试");
+                throw new HttpRequestException("暂时获取不到版本清单（可能还没有发布新版本），请稍后重试");
             }
 
             if (!Version.TryParse(manifest.Version.Trim().TrimStart('v', 'V'), out Version? latest)
@@ -112,28 +112,47 @@ public static class AppUpdater
         string partial = target + ".download";
 
         using var http = CreateClient(TimeSpan.FromMinutes(30));
-        using HttpResponseMessage response = await http
-            .GetAsync(update.Url, HttpCompletionOption.ResponseHeadersRead, token)
-            .ConfigureAwait(false);
-        response.EnsureSuccessStatusCode();
 
-        long total = response.Content.Headers.ContentLength ?? update.Size;
-
-        await using (Stream input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false))
-        await using (var output = new FileStream(partial, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
+        HttpResponseMessage response;
+        try
         {
-            byte[] buffer = new byte[81920];
-            long received = 0;
-            int read;
+            response = await http
+                .GetAsync(update.Url, HttpCompletionOption.ResponseHeadersRead, token)
+                .ConfigureAwait(false);
+        }
+        catch (HttpRequestException)
+        {
+            throw new InvalidOperationException("下载安装包失败，请检查网络后重试。");
+        }
 
-            while ((read = await input.ReadAsync(buffer.AsMemory(0, buffer.Length), token).ConfigureAwait(false)) > 0)
+        using (response)
+        {
+            if (response.StatusCode == System.Net.HttpStatusCode.NotFound)
             {
-                await output.WriteAsync(buffer.AsMemory(0, read), token).ConfigureAwait(false);
-                received += read;
+                throw new InvalidOperationException(
+                    $"安装包还没有上传到发布页（{update.SetupFile}），请稍后再试或到官网手动下载。");
+            }
 
-                if (total > 0)
+            response.EnsureSuccessStatusCode();
+
+            long total = response.Content.Headers.ContentLength ?? update.Size;
+
+            await using (Stream input = await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false))
+            await using (var output = new FileStream(partial, FileMode.Create, FileAccess.Write, FileShare.None, 81920, true))
+            {
+                byte[] buffer = new byte[81920];
+                long received = 0;
+                int read;
+
+                while ((read = await input.ReadAsync(buffer.AsMemory(0, buffer.Length), token).ConfigureAwait(false)) > 0)
                 {
-                    progress?.Report(received * 100d / total);
+                    await output.WriteAsync(buffer.AsMemory(0, read), token).ConfigureAwait(false);
+                    received += read;
+
+                    if (total > 0)
+                    {
+                        progress?.Report(received * 100d / total);
+                    }
                 }
             }
         }
