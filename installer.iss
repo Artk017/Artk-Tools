@@ -45,6 +45,9 @@ Name: "chinesesimplified"; MessagesFile: "ChineseSimplified.isl"
 [Messages]
 SetupAppTitle=安装 - {#MyAppName}
 SetupWindowTitle=安装 - {#MyAppName}
+; 中文语言包里「文件正在使用」页的单选按钮文案太长，会被向导固定宽度裁掉，这里改短
+CloseApplications=自动关闭这些应用程序(&A)
+DontCloseApplications=不关闭，我会手动关闭(&D)
 WelcomeLabel2=此向导将引导您完成 [name/ver] 的安装过程。%n%n建议在继续之前关闭所有其他应用程序，以便安装程序更新相关的系统文件，无需重新启动计算机。
 SelectDirBrowseLabel=如需安装到其他位置，请单击"浏览"选择目标文件夹。%n%n点击"安装"开始安装。
 DiskSpaceWarning=至少需要 %1 KB 的可用空间才能安装，但所选驱动器只有 %2 KB 可用。%n%n是否仍要继续？

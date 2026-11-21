@@ -1,4 +1,5 @@
 using System;
+using System.Management;
 using System.Threading.Tasks;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -105,6 +106,7 @@ public sealed partial class SafePage : Page
         _loading = false;
 
         _ = LoadActivationAsync();
+        _ = LoadVbsAsync();
     }
 
     // ---------------- 关闭防火墙 ----------------
@@ -519,6 +521,98 @@ public sealed partial class SafePage : Page
         }
 
         return lines.Count > 0 ? string.Join("\n", lines) : report;
+    }
+
+    // ---------------- VBS 状态 ----------------
+
+    private async Task LoadVbsAsync()
+    {
+        int? status = await Task.Run(ReadVbsStatus);
+
+        VbsText.Text = status switch
+        {
+            2 => "开启",
+            1 => "开启（未运行）",
+            0 => "未启用",
+            _ => "无法检测",
+        };
+
+        // 只要 VBS 处于开启状态（含已启用未运行）就给一个关闭入口
+        DisableVbsButton.Visibility = status is 1 or 2 ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    /// <summary>关闭 VBS：管理员 PowerShell 先 Set-ExecutionPolicy RemoteSigned，再跑 DG_Readiness_Tool -Disable。</summary>
+    private async void DisableVbs_Click(object sender, RoutedEventArgs e)
+    {
+        DisableVbsButton.IsEnabled = false;
+        Border? busy = Toast.Busy("正在关闭 VBS",
+            "管理员 PowerShell 执行 Set-ExecutionPolicy RemoteSigned 与 DG_Readiness_Tool -Disable…");
+
+        var (ok, report) = await Task.Run(() =>
+        {
+            bool succeeded = VbsControl.Disable(out string log);
+            return (succeeded, log);
+        });
+
+        Toast.Dismiss(busy);
+        DisableVbsButton.IsEnabled = true;
+
+        if (!ok)
+        {
+            Toast.Error("关闭 VBS 失败", LastUsefulLine(report), 12);
+            return;
+        }
+
+        await ShowVbsRebootDialogAsync();
+        await LoadVbsAsync();
+    }
+
+    /// <summary>关闭 VBS 后的重启指引：开机时出现蓝色界面要连按 3 次 F3。</summary>
+    private async Task ShowVbsRebootDialogAsync()
+    {
+        var dialog = new ContentDialog
+        {
+            Title = "已关闭 VBS，需要重启电脑",
+            Content = new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                Text = "重启后会出现一个蓝色提示界面，请连续按 3 次 F3（第三次确认关闭），"
+                       + "之后电脑会正常开机。\n\n"
+                       + "开机后回到这里，如果「VBS 状态」显示「未启用」就说明已经关掉了。",
+            },
+            CloseButtonText = "知道了",
+            XamlRoot = XamlRoot,
+        };
+
+        await dialog.ShowAsync();
+    }
+
+    /// <summary>Win32_DeviceGuard.VirtualizationBasedSecurityStatus：0 未启用 / 1 已启用未运行 / 2 已启用并运行。</summary>
+    private static int? ReadVbsStatus()
+    {
+        try
+        {
+            using var searcher = new ManagementObjectSearcher(
+                @"root\Microsoft\Windows\DeviceGuard",
+                "SELECT VirtualizationBasedSecurityStatus FROM Win32_DeviceGuard");
+
+            foreach (ManagementBaseObject item in searcher.Get())
+            {
+                using (item)
+                {
+                    if (item["VirtualizationBasedSecurityStatus"] is { } value)
+                    {
+                        return Convert.ToInt32(value);
+                    }
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // 老系统 / 关闭了虚拟化的机器没有这个 WMI 类，按无法检测处理
+        }
+
+        return null;
     }
 
     // ---------------- 系统激活 ----------------

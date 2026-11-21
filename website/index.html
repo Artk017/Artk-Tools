@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Artk Tools — 让 Windows 更干净、更完整、更好用</title>
+<meta name="description" content="Artk Tools 是一款 Windows 系统工具箱：垃圾清理、运行库修复、软件中心、右键菜单管理、磁盘健康与系统安全检测，一个窗口全部搞定。" />
+<meta name="theme-color" content="#0a0a12" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page-glow" aria-hidden="true">
+  <span class="glow glow-1"></span>
+  <span class="glow glow-2"></span>
+  <span class="glow glow-3"></span>
+</div>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Artk Tools 首页">
+      <img src="assets/logo.png" alt="" width="34" height="34" />
+      <span>Artk Tools</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#features">功能</a>
+      <a href="#preview">界面</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="version-pill">v<span data-version></span></span>
+      <a class="btn btn-primary btn-sm" href="#download">免费下载</a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= Hero ================= -->
+  <section class="hero container">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> 适用于 Windows 10 / 11 · 持续更新</span>
+      <h1>让 Windows<br /><span class="gradient-text">更干净、更完整、<span class="nowrap">更好用。</span></span></h1>
+      <p class="lead">
+        Artk Tools 把常用的系统维护收进一个窗口：清理垃圾、补全运行库、下载常用软件、
+        整理右键菜单、查看磁盘健康，还能检测并一键关闭 VBS。
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="downloads/ArtkTools-win-Setup.exe" data-download="setup" download>
+          下载安装版
+          <span class="btn-meta" data-size="setup"></span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="downloads/ArtkTools-win-Portable.zip" data-download="portable" download>下载便携版</a>
+      </div>
+
+      <ul class="hero-meta">
+        <li>最新版本 <strong>v<span data-version></span></strong></li>
+        <li>系统要求 <strong>Windows 10 1809+ / 11 · x64</strong></li>
+        <li>大小 <strong data-size="setup"></strong></li>
+      </ul>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="window-frame">
+        <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+        <img src="assets/computer-tools.png" alt="Artk Tools 电脑工具页面：五个工具卡片自适应排列" />
+      </div>
+      <div class="float-card float-card-a" aria-hidden="true">
+        <span class="float-icon">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l2.4 5.2 5.6.7-4.2 3.8 1.2 5.6L12 15.6 6.9 18.3 8.2 12.7 4 8.9l5.6-.7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>运行库已补全</strong><small>VC++ · .NET · DirectX</small></div>
+      </div>
+      <div class="float-card float-card-b" aria-hidden="true">
+        <span class="float-icon float-icon-cyan">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>安全状态可见</strong><small>激活状态 · VBS 检测</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Stats ================= -->
+  <section class="stats container reveal" aria-label="概览">
+    <div><strong>6</strong><span>个内置工具</span></div>
+    <div><strong>1</strong><span>键补全运行库</span></div>
+    <div><strong>2</strong><span>种安装方式</span></div>
+    <div><strong>100%</strong><span>本地执行</span></div>
+  </section>
+
+  <!-- ================= Features ================= -->
+  <section id="features" class="section container">
+    <div class="section-head reveal">
+      <span class="eyebrow">功能</span>
+      <h2>常用系统维护，一个窗口全部搞定</h2>
+      <p>不用在十几个小工具之间来回切换，打开 Artk Tools 就能完成日常维护。</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature-card reveal">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 7h14M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M7 7l.8 11a2 2 0 002 1.9h4.4a2 2 0 002-1.9L17 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3>垃圾清理</h3>
+        <p>扫描系统垃圾、浏览器缓存与软件残留，清理前可自由勾选；清理项目可以保存到服务器，下次直接复用。</p>
+        <span class="feature-tag">仪表盘 · 可保存方案</span>
+      </article>
+
+      <article class="feature-card reveal">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l7.5 4v10L12 21l-7.5-4V7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 3v18M4.5 7l7.5 4 7.5-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>运行库修复</h3>
+        <p>自动检测缺失的 VC++、.NET 与 DirectX 组件，一键安装补全，解决游戏与软件启动报错。</p>
+        <span class="feature-tag">VC++ · .NET · DirectX</span>
+      </article>
+
+      <article class="feature-card reveal">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v11M8 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15v3a2 2 0 002 2h10a2 2 0 002-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3>软件中心</h3>
+        <p>常用软件一键抓取官方直链下载安装，装好即用；列表会按下载热度自动排序，热门软件优先出现。</p>
+        <span class="feature-tag">官方直链 · 热度排序</span>
+      </article>
+
+      <article class="feature-card reveal">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 6h16M4 12h10M4 18h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>右键菜单管理</h3>
+        <p>按场景整理右键菜单，启用、禁用或清理多余项，还能看到每一项来自哪个软件。</p>
+        <span class="feature-tag">按场景整理 · 来源图标</span>
+      </article>
+
+      <article class="feature-card reveal">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22"><rect x="3.5" y="5" width="17" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="14" width="17" height="5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 8.5h.01M6.5 16.5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <h3>磁盘健康</h3>
+        <p>读取 SMART 信息，查看硬盘温度、通电时间与健康度，提前发现潜在风险。</p>
+        <span class="feature-tag">SMART · 温度 · 健康度</span>
+      </article>
+
+      <article class="feature-card reveal">
+        <span class="feature-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l7 3v5.5c0 4.3-2.9 7.6-7 9.5-4.1-1.9-7-5.2-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <h3>系统安全</h3>
+        <p>查看系统激活状态与 VBS（内核隔离）状态；VBS 开启时可一键关闭，重启时按提示连按 3 次 F3 即可。</p>
+        <span class="feature-tag">激活状态 · VBS 开关</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= Preview ================= -->
+  <section id="preview" class="section container">
+    <div class="section-head reveal">
+      <span class="eyebrow">界面预览</span>
+      <h2>清爽的界面，一眼找到要用的工具</h2>
+      <p>卡片会随窗口宽度自动调整列数，支持深色与浅色主题。</p>
+    </div>
+
+    <div class="preview reveal">
+      <div class="preview-tabs" role="tablist" aria-label="界面截图切换">
+        <button class="tab is-active" role="tab" aria-selected="true" data-shot="computer">电脑工具</button>
+        <button class="tab" role="tab" aria-selected="false" data-shot="runtime">运行库修复</button>
+        <button class="tab" role="tab" aria-selected="false" data-shot="safe">系统安全</button>
+      </div>
+
+      <figure class="preview-stage">
+        <div class="window-frame">
+          <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img id="previewImage" src="assets/computer-tools.png" alt="Artk Tools 电脑工具页面" />
+        </div>
+        <figcaption id="previewCaption">五大工具卡片自适应排列，窗口越宽列数越多。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= Download ================= -->
+  <section id="download" class="section container">
+    <div class="section-head reveal">
+      <span class="eyebrow">下载</span>
+      <h2>选择适合你的安装方式</h2>
+      <p>最新版本 v<span data-version></span>，安装包已内置运行所需组件，下载后即可使用。</p>
+    </div>
+
+    <div class="download-grid">
+      <article class="download-card is-featured reveal">
+        <span class="card-badge">推荐</span>
+        <h3>安装版</h3>
+        <p>带开始菜单快捷方式与卸载入口，适合长期使用。</p>
+        <ul class="file-meta">
+          <li><span>文件名</span><code>ArtkTools-win-Setup.exe</code></li>
+          <li><span>大小</span><span data-size="setup"></span></li>
+          <li><span>版本</span><span>v<span data-version></span></span></li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="downloads/ArtkTools-win-Setup.exe" data-download="setup" download>下载安装包</a>
+      </article>
+
+      <article class="download-card reveal">
+        <h3>便携版</h3>
+        <p>解压即用，不写注册表，适合放在 U 盘或临时维护别人的电脑。</p>
+        <ul class="file-meta">
+          <li><span>文件名</span><code>ArtkTools-win-Portable.zip</code></li>
+          <li><span>大小</span><span data-size="portable"></span></li>
+          <li><span>版本</span><span>v<span data-version></span></span></li>
+        </ul>
+        <a class="btn btn-ghost btn-block" href="downloads/ArtkTools-win-Portable.zip" data-download="portable" download>下载便携版</a>
+        <p class="hint">解压后运行 ArtkTools.exe。运行库修复、注册表与 VBS 相关功能需要以管理员身份运行。</p>
+      </article>
+    </div>
+
+    <div class="req-strip reveal">
+      <strong>系统要求</strong>
+      <span>Windows 10 1809 及以上 / Windows 11 · 64 位 · 便携版解压后约需 250 MB 空间</span>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="section container">
+    <div class="section-head reveal">
+      <span class="eyebrow">常见问题</span>
+      <h2>下载前你可能想知道</h2>
+    </div>
+
+    <div class="faq-list reveal">
+      <details>
+        <summary>需要管理员权限吗？</summary>
+        <p>程序本身可以直接打开；但补全运行库、修改注册表右键菜单、关闭 VBS 等操作需要管理员权限，届时会弹出 UAC 提示。</p>
+      </details>
+      <details>
+        <summary>安装版和便携版有什么区别？</summary>
+        <p>安装版会写入开始菜单与卸载入口，升级和卸载更方便；便携版解压即用，不写注册表，适合放在 U 盘随身携带。</p>
+      </details>
+      <details>
+        <summary>关闭 VBS 之后需要做什么？</summary>
+        <p>关闭操作会写好禁用配置，需要重启电脑才会生效。重启时会出现一个蓝色提示界面，请连续按 3 次 F3 确认关闭，随后正常开机即可。</p>
+      </details>
+      <details>
+        <summary>软件会收集我的数据吗？</summary>
+        <p>清理、运行库修复、磁盘检测等工具都在本机执行；只有软件清单、清理方案等设置会与服务器同步，用于在多台电脑上保持一致。</p>
+      </details>
+      <details>
+        <summary>如何更新到新版本？</summary>
+        <p>重新下载并运行最新安装包覆盖安装即可，个人设置会保留。便携版直接解压覆盖原目录。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= Final CTA ================= -->
+  <section class="final-cta container reveal">
+    <div class="final-cta-inner">
+      <div>
+        <h2>现在就整理一下你的 Windows</h2>
+        <p>免费下载 Artk Tools，所有工具开箱即用。</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="downloads/ArtkTools-win-Setup.exe" data-download="setup" download>下载安装版</a>
+        <a class="btn btn-ghost btn-lg" href="downloads/ArtkTools-win-Portable.zip" data-download="portable" download>便携版</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/logo.png" alt="" width="26" height="26" />
+      <span>Artk Tools</span>
+      <small>v<span data-version></span></small>
+    </div>
+    <nav class="footer-links" aria-label="页脚导航">
+      <a href="#features">功能</a>
+      <a href="#download">下载</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://github.com/Artk017" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+    <p class="copyright">© <span id="year"></span> Artk Tools. 保留所有权利。</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

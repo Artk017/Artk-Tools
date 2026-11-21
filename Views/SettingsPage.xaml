@@ -197,6 +197,19 @@
                         <Button Grid.Column="2" Content="恢复默认设置" VerticalAlignment="Center" CornerRadius="8"
                                 Click="Reset_Click" />
                     </Grid>
+
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="UpdateStatus" VerticalAlignment="Center" TextWrapping="Wrap"
+                                   Style="{StaticResource RowHintStyle}" Text="启动时会自动检查更新" />
+
+                        <Button x:Name="CheckUpdateButton" Grid.Column="1" Content="检查更新" CornerRadius="8"
+                                Click="CheckUpdate_Click" />
+                    </Grid>
                 </StackPanel>
             </Border>
 

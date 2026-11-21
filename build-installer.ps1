@@ -1,4 +1,4 @@
-﻿﻿# 打包安装包（Artk Tools）
+﻿# 打包安装包（Artk Tools）
 #
 # 用法：在仓库根目录执行
 #     powershell -ExecutionPolicy Bypass -File build-installer.ps1
@@ -176,6 +176,44 @@ try {
 
     # 便携版：vpk 按 packId 命名，和对外名字一致就不用改
     Write-Host "    Artk Server 产物：$ServerOutDir" -ForegroundColor Gray
+
+    # ── 官网：同步安装包 + 生成 latest.json（站点直接读版本号，不用再手改 JS） ──
+    $siteDir = "website"
+    if (Test-Path $siteDir) {
+        Write-Host "==> 同步官网下载与版本信息" -ForegroundColor Cyan
+        $siteDownloads = Join-Path $siteDir "downloads"
+        New-Item -ItemType Directory -Force -Path $siteDownloads | Out-Null
+        Copy-Item $finalSetup $siteDownloads -Force
+        Copy-Item $finalZip $siteDownloads -Force
+
+        $setupFile = Get-Item $finalSetup
+        $zipFile = Get-Item $finalZip
+        $setupHash = (Get-FileHash $finalSetup -Algorithm SHA256).Hash.ToLowerInvariant()
+        $zipHash = (Get-FileHash $finalZip -Algorithm SHA256).Hash.ToLowerInvariant()
+        $latest = [ordered]@{
+            version     = $Version
+            publishedAt = (Get-Date).ToString("yyyy-MM-ddTHH:mm:sszzz")
+            setup       = [ordered]@{
+                file     = "$ArtifactName-win-Setup.exe"
+                size     = $setupFile.Length
+                sizeText = "{0:N2} MB" -f ($setupFile.Length / 1MB)
+                sha256   = $setupHash
+            }
+            portable    = [ordered]@{
+                file     = "$ArtifactName-win-Portable.zip"
+                size     = $zipFile.Length
+                sizeText = "{0:N2} MB" -f ($zipFile.Length / 1MB)
+                sha256   = $zipHash
+            }
+        }
+
+        $latestPath = Join-Path (Get-Location) "website\latest.json"
+        [System.IO.File]::WriteAllText(
+            $latestPath,
+            ($latest | ConvertTo-Json -Depth 4),
+            (New-Object System.Text.UTF8Encoding($false)))
+        Write-Host "    website\downloads + latest.json 已更新（v$Version）" -ForegroundColor Gray
+    }
 
     # 记下来，下次自动 +1
     New-Item -ItemType Directory -Force -Path (Split-Path $versionFile) | Out-Null

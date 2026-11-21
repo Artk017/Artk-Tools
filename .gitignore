@@ -16,3 +16,7 @@ NovaServer/data/
 _ref/
 .screenshots/
 *.log
+
+# 官网里的安装包由发布时手动覆盖，不跟随仓库推送大文件
+website/downloads/*.exe
+website/downloads/*.zip

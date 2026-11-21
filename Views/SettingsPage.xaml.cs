@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using ArtkTools.Services;
@@ -11,6 +12,9 @@ public sealed partial class SettingsPage : Page
 
     private bool _loading = true;
 
+    private UpdateInfo? _pendingUpdate;
+    private bool _updateBusy;
+
     public SettingsPage()
     {
         InitializeComponent();
@@ -22,6 +26,9 @@ public sealed partial class SettingsPage : Page
         _loading = false;
 
         ConfigureUninstall();
+
+        // 打开设置页时静默检查一次，顺手把「发现新版本」显示出来
+        _ = CheckForUpdateAsync(silent: true);
     }
 
     private void LoadFromSettings()
@@ -195,5 +202,110 @@ public sealed partial class SettingsPage : Page
 
         // 卸载器已拉起，立刻退出自身，让它在文件解锁后删除安装目录。
         Environment.Exit(0);
+    }
+
+    // ---------------- 检查更新（GitHub Release） ----------------
+
+    private async void CheckUpdate_Click(object sender, RoutedEventArgs e)
+    {
+        if (_pendingUpdate is null)
+        {
+            await CheckForUpdateAsync(silent: false);
+            return;
+        }
+
+        await DownloadAndInstallAsync(_pendingUpdate);
+    }
+
+    private async Task CheckForUpdateAsync(bool silent)
+    {
+        if (_updateBusy)
+        {
+            return;
+        }
+
+        _updateBusy = true;
+        CheckUpdateButton.IsEnabled = false;
+        UpdateStatus.Text = "正在检查更新…";
+
+        try
+        {
+            UpdateInfo? update = await AppUpdater.CheckAsync(MainWindow.CurrentVersion, force: !silent);
+            _pendingUpdate = update;
+
+            if (update is null)
+            {
+                UpdateStatus.Text = $"已是最新版本（v{MainWindow.CurrentVersion}）";
+                CheckUpdateButton.Content = "检查更新";
+
+                if (!silent)
+                {
+                    Toast.Success("已是最新版本", $"当前 v{MainWindow.CurrentVersion}");
+                }
+
+                return;
+            }
+
+            UpdateStatus.Text = $"发现新版本 v{update.Version}（{update.SizeText}）";
+            CheckUpdateButton.Content = "下载并更新";
+
+            if (!silent)
+            {
+                Toast.Info($"发现新版本 v{update.Version}", "点击「下载并更新」即可升级。", 6);
+            }
+        }
+        catch (Exception ex)
+        {
+            UpdateStatus.Text = silent ? "检查更新失败，可稍后重试" : "检查更新失败：" + ex.Message;
+            CheckUpdateButton.Content = "重试";
+
+            if (!silent)
+            {
+                Toast.Error("检查更新失败", ex.Message, 10);
+            }
+        }
+        finally
+        {
+            _updateBusy = false;
+            CheckUpdateButton.IsEnabled = true;
+        }
+    }
+
+    private async Task DownloadAndInstallAsync(UpdateInfo update)
+    {
+        if (_updateBusy)
+        {
+            return;
+        }
+
+        _updateBusy = true;
+        CheckUpdateButton.IsEnabled = false;
+        CheckUpdateButton.Content = "正在下载…";
+
+        try
+        {
+            var progress = new Progress<double>(percent =>
+            {
+                UpdateStatus.Text = $"正在下载 v{update.Version} · {percent:0}%";
+            });
+
+            string setupPath = await AppUpdater.DownloadAsync(update, progress);
+
+            UpdateStatus.Text = "下载完成，正在启动安装程序…";
+            AppUpdater.Install(setupPath);
+
+            Toast.Info("正在安装更新", "安装程序会自动关闭本程序，装完重新打开即可。", 10);
+        }
+        catch (Exception ex)
+        {
+            UpdateStatus.Text = "更新失败：" + ex.Message;
+            CheckUpdateButton.Content = "重试";
+            Toast.Error("更新失败", ex.Message, 10);
+        }
+        finally
+        {
+            _updateBusy = false;
+            CheckUpdateButton.IsEnabled = true;
+        }
     }
 }

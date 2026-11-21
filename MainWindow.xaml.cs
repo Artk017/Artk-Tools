@@ -119,6 +119,29 @@ public sealed partial class MainWindow : Window
 
         // 启动时探一次清单服务器：连上了就右上角提示（连不上不打扰）
         _ = CheckServerOnStartupAsync();
+
+        // 启动后静默检查更新：发现新版本只提示，不打断使用
+        _ = CheckUpdateOnStartupAsync();
+    }
+
+    /// <summary>启动 8 秒后查一次 GitHub Release，有新版本就提示去设置页更新。</summary>
+    private async Task CheckUpdateOnStartupAsync()
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(8));
+
+            UpdateInfo? update = await AppUpdater.CheckAsync(CurrentVersion);
+
+            if (update is not null)
+            {
+                Toast.Info($"发现新版本 v{update.Version}", "打开「设置 → 关于」即可一键更新。", 8);
+            }
+        }
+        catch (Exception)
+        {
+            // 没网 / GitHub 不通就安静跳过
+        }
     }
 
     /// <summary>启动后做一次服务器连通性检查，成功时给一条右上角通知。</summary>

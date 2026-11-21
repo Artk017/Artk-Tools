@@ -30,6 +30,9 @@
     <!-- DirectX 修复 DLL（移植自 DirectX Repair 的 Data\A/B，x86 进 SysWOW64、x64 进 System32） -->
     <Content Include="Assets\DirectXRepair\**\*.dll"
              CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- 关闭 VBS 用的微软 DG Readiness Tool：-Disable 时要连同同目录的 xml / p7b 一起存在 -->
+    <Content Include="Assets\DeviceGuard\**\*"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- Geek 卸载器：电脑工具页「Geek 卸载」卡片直接启动随包分发的 exe -->
     <None Update="geek.exe" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- 只引用 WinUI 这座「分体包」，不带元包里的 AI / ML / Search，发布体积小约 50 MB -->
