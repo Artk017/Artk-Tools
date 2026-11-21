@@ -60,6 +60,9 @@ public partial class App : Application
 
         try
         {
+            // 配色主题必须在建窗口之前写进 App.xaml 的主题字典，界面加载时才能取到新颜色
+            ThemePalettes.Apply(AppSettings.Current.Palette);
+
             _window = new MainWindow();
             MainWindow = _window;
             _window.Activate();

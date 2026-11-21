@@ -27,6 +27,9 @@ public sealed class AppSettings
     /// <summary>System | Light | Dark</summary>
     public string Theme { get; set; } = "System";
 
+    /// <summary>配色主题：violet | ocean | forest | sunset | rose（启动时应用）</summary>
+    public string Palette { get; set; } = "violet";
+
     /// <summary>是否启用 Mica 背景材质</summary>
     public bool UseMica { get; set; } = true;
 
@@ -94,6 +97,7 @@ public sealed class AppSettings
     public void Reset()
     {
         Theme = "System";
+        Palette = "violet";
         UseMica = true;
         StartupSection = "windows";
         InstallDir = string.Empty;

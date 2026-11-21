@@ -117,7 +117,7 @@
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <StackPanel Spacing="2" VerticalAlignment="Center">
-                            <TextBlock Text="主题" Style="{StaticResource RowTitleStyle}" />
+                            <TextBlock Text="颜色" Style="{StaticResource RowTitleStyle}" />
                             <TextBlock Text="跟随系统，或固定使用浅色 / 深色" Style="{StaticResource RowHintStyle}" />
                         </StackPanel>
                         <ComboBox x:Name="ThemeCombo" Grid.Column="1" Width="168" SelectedIndex="0"
@@ -126,6 +126,88 @@
                             <ComboBoxItem Content="跟随系统" />
                             <ComboBoxItem Content="浅色" />
                             <ComboBoxItem Content="深色" />
+                        </ComboBox>
+                    </Grid>
+
+                    <Border Style="{StaticResource RowDividerStyle}" />
+
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                            <TextBlock Text="主题" Style="{StaticResource RowTitleStyle}" />
+                            <TextBlock Text="更换强调色与图标底色，下次启动时生效" Style="{StaticResource RowHintStyle}" />
+                        </StackPanel>
+                        <ComboBox x:Name="PaletteCombo" Grid.Column="1" Width="168" SelectedIndex="0"
+                                  CornerRadius="8" VerticalAlignment="Center"
+                                  SelectionChanged="PaletteCombo_SelectionChanged">
+                            <ComboBoxItem Tag="violet">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="14" Height="14" CornerRadius="4" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#6C4CF1" Offset="0" />
+                                                <GradientStop Color="#22B8CF" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <TextBlock Text="紫夜（默认）" />
+                                </StackPanel>
+                            </ComboBoxItem>
+                            <ComboBoxItem Tag="ocean">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="14" Height="14" CornerRadius="4" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#2563EB" Offset="0" />
+                                                <GradientStop Color="#06B6D4" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <TextBlock Text="海洋" />
+                                </StackPanel>
+                            </ComboBoxItem>
+                            <ComboBoxItem Tag="forest">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="14" Height="14" CornerRadius="4" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#159E4F" Offset="0" />
+                                                <GradientStop Color="#84CC16" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <TextBlock Text="森林" />
+                                </StackPanel>
+                            </ComboBoxItem>
+                            <ComboBoxItem Tag="sunset">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="14" Height="14" CornerRadius="4" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#EA580C" Offset="0" />
+                                                <GradientStop Color="#F59E0B" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <TextBlock Text="日落" />
+                                </StackPanel>
+                            </ComboBoxItem>
+                            <ComboBoxItem Tag="rose">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Border Width="14" Height="14" CornerRadius="4" VerticalAlignment="Center">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                <GradientStop Color="#DB2777" Offset="0" />
+                                                <GradientStop Color="#8B5CF6" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                    <TextBlock Text="玫瑰" />
+                                </StackPanel>
+                            </ComboBoxItem>
                         </ComboBox>
                     </Grid>
 

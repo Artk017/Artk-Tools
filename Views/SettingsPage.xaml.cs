@@ -42,6 +42,18 @@ public sealed partial class SettingsPage : Page
             _ => 0,
         };
 
+        int paletteIndex = 0;
+        for (int i = 0; i < ThemePalettes.All.Count; i++)
+        {
+            if (string.Equals(ThemePalettes.All[i].Id, settings.Palette, StringComparison.OrdinalIgnoreCase))
+            {
+                paletteIndex = i;
+                break;
+            }
+        }
+
+        PaletteCombo.SelectedIndex = paletteIndex;
+
         MicaToggle.IsOn = settings.UseMica;
 
         int sectionIndex = Array.IndexOf(Sections, settings.StartupSection);
@@ -65,6 +77,61 @@ public sealed partial class SettingsPage : Page
         };
 
         ApplyChanges();
+    }
+
+    private async void PaletteCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_loading || PaletteCombo.SelectedItem is not ComboBoxItem item || item.Tag is not string id)
+        {
+            return;
+        }
+
+        if (string.Equals(AppSettings.Current.Palette, id, StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        AppSettings.Current.Palette = id;
+        AppSettings.Current.Save();
+
+        var dialog = new ContentDialog
+        {
+            Title = "主题已切换",
+            Content = "配色会在下次启动应用后生效。",
+            PrimaryButtonText = "立即重启",
+            CloseButtonText = "稍后",
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = XamlRoot,
+        };
+
+        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+        {
+            RestartApp();
+        }
+    }
+
+    /// <summary>延迟两秒再拉起自身，等当前进程释放单实例锁。</summary>
+    private static void RestartApp()
+    {
+        try
+        {
+            string? exe = Environment.ProcessPath;
+            if (!string.IsNullOrEmpty(exe))
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                    "cmd.exe", $"/c ping 127.0.0.1 -n 3 >nul & start \"\" \"{exe}\"")
+                {
+                    CreateNoWindow = true,
+                    UseShellExecute = false,
+                });
+            }
+        }
+        catch
+        {
+            // 启动失败就保持当前进程，用户下次手动打开即可
+        }
+
+        Application.Current.Exit();
     }
 
     private void MicaToggle_Toggled(object sender, RoutedEventArgs e)
