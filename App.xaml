@@ -34,6 +34,9 @@
                     <SolidColorBrush x:Key="SuccessBrush" Color="#0F9D58" />
                     <SolidColorBrush x:Key="WarningBrush" Color="#B45309" />
                     <SolidColorBrush x:Key="DangerBrush" Color="#DC2626" />
+                    <SolidColorBrush x:Key="DangerSurfaceBrush" Color="#0FDC2626" />
+                    <SolidColorBrush x:Key="DangerSurfaceHoverBrush" Color="#1ADC2626" />
+                    <SolidColorBrush x:Key="DangerBorderBrush" Color="#3DDC2626" />
                     <SolidColorBrush x:Key="InfoBrush" Color="#0284C7" />
                     <SolidColorBrush x:Key="DeltaUpBackgroundBrush" Color="#1A0F9D58" />
                     <SolidColorBrush x:Key="DeltaDownBackgroundBrush" Color="#1ADC2626" />
@@ -65,6 +68,9 @@
                     <SolidColorBrush x:Key="SuccessBrush" Color="#4ADE80" />
                     <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24" />
                     <SolidColorBrush x:Key="DangerBrush" Color="#F87171" />
+                    <SolidColorBrush x:Key="DangerSurfaceBrush" Color="#1FF87171" />
+                    <SolidColorBrush x:Key="DangerSurfaceHoverBrush" Color="#33F87171" />
+                    <SolidColorBrush x:Key="DangerBorderBrush" Color="#4DF87171" />
                     <SolidColorBrush x:Key="InfoBrush" Color="#38BDF8" />
                     <SolidColorBrush x:Key="DeltaUpBackgroundBrush" Color="#264ADE80" />
                     <SolidColorBrush x:Key="DeltaDownBackgroundBrush" Color="#26F87171" />
