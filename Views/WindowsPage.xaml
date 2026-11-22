@@ -37,6 +37,7 @@
 
                     <Button Padding="12,7" CornerRadius="6"
                             Click="OpenPinyinVocab_Click"
+                            AutomationProperties.Name="微软词汇"
                             ToolTipService.ToolTip="上传 / 导入微软拼音词汇">
                         <StackPanel Orientation="Horizontal" Spacing="6">
                             <FontIcon Glyph="&#xE82D;" FontSize="13" />

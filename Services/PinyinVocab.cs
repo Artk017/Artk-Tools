@@ -190,31 +190,6 @@ public static class PinyinVocab
         return await Task.Run(() => Apply(entries)).ConfigureAwait(false);
     }
 
-    /// <summary>只把服务器上的词库存成文件（不碰本机输入法），方便自己拿去导入或备份。</summary>
-    public static async Task<(bool Ok, string Message)> SaveToFileAsync(CancellationToken token = default)
-    {
-        using var request = new HttpRequestMessage(HttpMethod.Get, $"{BaseUrl}/api/vocab/download");
-        ApplyKey(request);
-
-        using HttpResponseMessage response = await Client.SendAsync(request, token).ConfigureAwait(false);
-
-        if (!response.IsSuccessStatusCode)
-        {
-            string body = await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
-            return (false, ErrorOf(body, (int)response.StatusCode));
-        }
-
-        byte[] bundle = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
-        List<(string Name, byte[] Data)> entries = ReadBundle(bundle);
-
-        if (entries.Count == 0)
-        {
-            return (false, "服务器上的词库是空的");
-        }
-
-        return await Task.Run(() => SaveFiles(entries)).ConfigureAwait(false);
-    }
-
     // ---------------- 打包 / 解包 ----------------
 
     private static byte[] CreateBundle(string[] files)
@@ -262,38 +237,6 @@ public static class PinyinVocab
         }
 
         return entries;
-    }
-
-    /// <summary>把词库写到「下载」文件夹（没有就写到桌面），方便自己拿去导入或备份。</summary>
-    private static (bool Ok, string Message) SaveFiles(List<(string Name, byte[] Data)> entries)
-    {
-        string dir = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
-
-        if (!Directory.Exists(dir))
-        {
-            dir = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-        }
-
-        try
-        {
-            Directory.CreateDirectory(dir);
-
-            var saved = new List<string>();
-
-            foreach ((string name, byte[] data) in entries)
-            {
-                string destination = Path.Combine(dir, name);
-                File.WriteAllBytes(destination, data);
-                saved.Add(destination);
-            }
-
-            return (true, "已保存到 " + string.Join("、", saved));
-        }
-        catch (Exception ex)
-        {
-            return (false, "保存失败：" + ex.Message);
-        }
     }
 
     private static (bool Ok, string Message) Apply(List<(string Name, byte[] Data)> entries)

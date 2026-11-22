@@ -121,47 +121,11 @@ public sealed partial class PinyinVocabView : UserControl
         RefreshState();
     }
 
-    private async void Save_Click(object sender, RoutedEventArgs e)
-    {
-        if (_busy)
-        {
-            return;
-        }
-
-        SetBusy(true);
-        Border? busy = Toast.Busy("正在下载微软词汇", "取回词库文件，不修改本机输入法…");
-
-        try
-        {
-            var (ok, message) = await PinyinVocab.SaveToFileAsync();
-            Toast.Dismiss(busy);
-
-            if (ok)
-            {
-                Toast.Success("词库已保存", message, 8);
-            }
-            else
-            {
-                Toast.Error("下载失败", message);
-            }
-        }
-        catch (Exception ex)
-        {
-            Toast.Dismiss(busy);
-            Toast.Error("下载失败", ex.Message);
-        }
-        finally
-        {
-            SetBusy(false);
-        }
-    }
-
     private void SetBusy(bool busy)
     {
         _busy = busy;
         UploadButton.IsEnabled = !busy;
         ImportButton.IsEnabled = !busy;
-        SaveButton.IsEnabled = !busy;
     }
 
     private static string FormatSize(long bytes)

@@ -18,6 +18,15 @@ $env:GIT_AUTHOR_EMAIL = $UserEmail
 $env:GIT_COMMITTER_NAME = $UserName
 $env:GIT_COMMITTER_EMAIL = $UserEmail
 
+# 关键：git 输出的文件名是 UTF-8，PowerShell 5.1 默认按 GBK 解码，
+# 含中文的文件（如 一键构建.bat）会变成乱码，再拿去 git add 就找不到文件。
+try {
+    [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+    $OutputEncoding = [Console]::OutputEncoding
+} catch {
+    # 某些宿主不允许改控制台编码，忽略即可
+}
+
 # PowerShell 5.1 在参数默认值里取不到 $PSScriptRoot，进脚本后再补上
 if ([string]::IsNullOrWhiteSpace($Source)) {
     if ($PSScriptRoot) {

@@ -59,6 +59,22 @@ if errorlevel 1 (
 
 echo.
 echo [DONE] Build finished
+echo.
+echo   [1] Publish to GitHub  (Artk Tools auto-update via release)
+echo   [2] Finish
+echo.
+choice /c 12 /n /m "Select: "
+if errorlevel 2 goto :finished
+
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0publish-github-release.ps1"
+if errorlevel 1 (
+    echo.
+    echo [WARN] Publish failed. See the output above.
+    pause
+)
+
+:finished
+echo.
 echo         Artk Tools installers: dist\release\
 echo         ArtkTools-win-Setup.exe       Inno Setup installer
 echo         ArtkTools-win-Portable.zip    portable

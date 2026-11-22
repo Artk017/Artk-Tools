@@ -9,7 +9,7 @@ namespace ArtkTools.Views;
 public sealed partial class WindowsPage : Page
 {
     private readonly ToolWindowSlot _vocab = new(
-        "微软词汇", "\uE82D", new SizeInt32(470, 380), () => new PinyinVocabView(),
+        "微软词汇", "\uE82D", new SizeInt32(470, 300), () => new PinyinVocabView(),
         new SizeInt32(400, 320));
 
     public WindowsPage()
