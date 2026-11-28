@@ -38,6 +38,7 @@ dotnet build src\ArtkTools\ArtkTools.csproj -c Debug -p:Platform=x64
 推送配置（GitHub / Gitee 的推送地址、分支、账号、令牌、排除列表）全部放在本机 `publish.json`（已 gitignore）；
 `pushExclude` 里的 `dist`、`.screenshots`、`scripts`、`构建&推送.bat`、`publish.json`、`.gitignore` 不会被推送。
 推送 GitHub 后会同时把当前提交镜像到 Gitee。
+推送结束后会自动检查版本：`dist\release` 里的安装包若在 GitHub 还没有对应 Release（或缺少安装包），会自动补发；Gitee 发行版也会同步附件（已存在则跳过）。
 构建会先清理旧产物（`dist\app`、`dist\server`、`dist\release`、`dist\release-server`、`dist\setupgen`、`dist\serversetupgen`、`*-old-*`、`src\ServerSetup\payload`），再调用 `scripts\build-installer.ps1`：
 
 1. 自包含发布客户端到 `dist\app`（`--self-contained true`、`WindowsAppSDKSelfContained=true`）；
@@ -46,6 +47,8 @@ dotnet build src\ArtkTools\ArtkTools.csproj -c Debug -p:Platform=x64
 4. `vpk pack` + `src/ServerSetup/` 只用于服务端安装包（套自定义向导）；
 5. 版本号自动 +1（记在 `dist\version.txt`，也可用 `-Version` 指定）；
 6. 收尾清理中间产物：`dist\app`、`dist\server`、`dist\setupgen`、`dist\serversetupgen`、`*-old-*` 全部删掉。
+
+构建成功后菜单 `[1] Publish release (GitHub + Gitee)` 会把安装包和 `latest.json` 上传到 GitHub Release 和 Gitee 发行版。
 
 > 打包需要额外安装 Inno Setup 6：`winget install JRSoftware.InnoSetup`（或把 `ISCC.exe` 放进 PATH）。
 
@@ -139,7 +142,7 @@ Views/
                         PinyinVocabView / CommandConsoleDialog）
 installer/installer.iss      Artk Tools 的 Inno Setup 6 安装脚本（和 tubatools 同款向导）
 installer/ChineseSimplified.isl  Inno 安装向导的中文文案
-scripts/               构建 / 发布 / 推送脚本（build-installer / publish-server / publish-github-release / push-github）
+scripts/               构建 / 发布 / 推送脚本（build-installer / publish-server / publish-github-release / publish-gitee-release / push-github）
 src/NovaServer/        Artk Server：WinUI 设置界面 + Kestrel 清单 API + 数据同步
 src/Installer/         旧的自定义安装向导源码（客户端已改用 Inno，只剩 ServerSetup 共用）
 src/ServerSetup/       Artk Server 安装向导（WinForms），多后台服务选项
