@@ -1,16 +1,16 @@
 {
-    "version":  "1.2.40",
-    "publishedAt":  "2026-11-22T16:23:57+08:00",
+    "version":  "1.2.42",
+    "publishedAt":  "2026-11-28T22:26:35+08:00",
     "setup":  {
                   "file":  "ArtkTools-win-Setup.exe",
-                  "size":  83943758,
+                  "size":  83947483,
                   "sizeText":  "80.06 MB",
-                  "sha256":  "c836fa1afef60a81a648e6f2c3bc14c234b50fdad97613788127ad4dead4fdda"
+                  "sha256":  "6bace347674aeedad49454c1f2e1b69302a397d1ad5b04d8acbe8c47c82c4a41"
               },
     "portable":  {
                      "file":  "ArtkTools-win-Portable.zip",
-                     "size":  181201629,
+                     "size":  181202089,
                      "sizeText":  "172.81 MB",
-                     "sha256":  "c36c47dda792cfbcb5583af76a72b24e4397afe570967fea18383cd702fa529c"
+                     "sha256":  "ede5fa6e0ac572c66fb29aae34b769764a3cd64d885aa121a7a1683830a59897"
                  }
 }

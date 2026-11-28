@@ -6,15 +6,13 @@ dist/
 shots/
 
 # 打包时把内层 Setup.exe 拷进来当嵌入资源，每次构建自动重新生成
-Installer/payload/
-ServerSetup/payload/
+src/Installer/payload/
+src/ServerSetup/payload/
 
 # 服务端运行时自己建的数据目录（启动时从 GitHub 数据仓库下载）
-NovaServer/data/
+src/NovaServer/data/
 
-# 临时参考材料 / 测试产物
-_ref/
-.screenshots/
+# 测试产物
 *.log
 
 # 官网里的安装包由发布时手动覆盖，不跟随仓库推送大文件

@@ -1,7 +1,7 @@
 # Artk Tools
 
 WinUI 3 桌面工具箱（原项目名 Nova），六个页面 **Windows / 垃圾清理 / 软件 / Game / Safe / 手机工具**，外加设置页。
-软件清单不再内置：增删改都写自建清单服务器 **Artk Server**（工程 `NovaServer/`），客户端只负责展示、下载和安装。
+软件清单不再内置：增删改都写自建清单服务器 **Artk Server**（工程 `src/NovaServer/`），客户端只负责展示、下载和安装。
 
 ## 环境
 
@@ -26,20 +26,23 @@ WinUI 3 桌面工具箱（原项目名 Nova），六个页面 **Windows / 垃圾
 ## 构建与运行
 
 ```powershell
-dotnet build -c Debug -p:Platform=x64
-.\bin\x64\Debug\net10.0-windows10.0.19041.0\win-x64\ArtkTools.exe
+dotnet build src\ArtkTools\ArtkTools.csproj -c Debug -p:Platform=x64
+.\src\ArtkTools\bin\x64\Debug\net10.0-windows10.0.19041.0\win-x64\ArtkTools.exe
 ```
 
 或在 Visual Studio 2026 打开 `ArtkTools.sln`，平台选 **x64**，F5 启动。
 
 ## 打包成 exe 安装包
 
-双击根目录 `一键构建.bat`（`一键构建.bat 1.2.0` 可指定版本），它调用 `build-installer.ps1`：
+双击根目录 `一键构建.bat`，选择 `2` 构建（选择 `1` 推送源码到 GitHub；带参数 `一键构建.bat 1.2.0` 可指定版本）。
+推送 GitHub 后会同时把当前提交镜像到 Gitee（`gitee.com/artk01337/artk-tools` 的 `master` 分支），
+令牌放在本机 `publish.json` 的 `giteeToken`（该文件已 gitignore）。
+构建会先清理旧产物（`dist\app`、`dist\server`、`dist\release`、`dist\release-server`、`dist\setupgen`、`dist\serversetupgen`、`*-old-*`、`src\ServerSetup\payload`），再调用 `scripts\build-installer.ps1`：
 
 1. 自包含发布客户端到 `dist\app`（`--self-contained true`、`WindowsAppSDKSelfContained=true`）；
 2. 自包含发布 Artk Server 到 `dist\server`；
-3. `ISCC`（Inno Setup 6）按 `installer.iss` 编译客户端安装包，向导风格与 tubatools 一致；
-4. `vpk pack` + `ServerSetup/` 只用于服务端安装包（套自定义向导）；
+3. `ISCC`（Inno Setup 6）按 `installer\installer.iss` 编译客户端安装包，向导风格与 tubatools 一致；
+4. `vpk pack` + `src/ServerSetup/` 只用于服务端安装包（套自定义向导）；
 5. 版本号自动 +1（记在 `dist\version.txt`，也可用 `-Version` 指定）；
 6. 收尾清理中间产物：`dist\app`、`dist\server`、`dist\setupgen`、`dist\serversetupgen`、`*-old-*` 全部删掉。
 
@@ -56,23 +59,25 @@ dotnet build -c Debug -p:Platform=x64
 当前体积参考：客户端 Setup 约 **45 MB**、便携包约 **66 MB**；服务端 Setup 约 **139 MB**、便携包约 **82 MB**。
 服务端不再额外保留 `dist\server` 文件夹，部署请直接用安装包或便携包解压。
 
-### Artk Tools 安装包（`installer.iss`，Inno Setup 6）
+### Artk Tools 安装包（`installer/installer.iss`，Inno Setup 6）
 
 - 和 `_ref\tubatools-master` 同款：Inno Setup 6 modern 向导（纯白底、右下角「上一步 / 下一步 / 取消」）。
 - 流程：目标位置 → 开始菜单文件夹 → 附加任务（桌面快捷方式）→ 准备安装 → 正在安装 → 完成（可勾选运行 Artk Tools）。
 - 安装到 `Program Files\Artk Tools`，需要管理员授权；快捷方式、卸载器、卸载项都由 Inno 生成。
 - 安装 / 升级前 Inno 会自动结束正在运行的旧版本（Restart Manager），不会装出第二份。
 - 卸载时询问是否删除 `%LOCALAPPDATA%\Nova` 的用户数据，默认保留。
-- 中文文案来自 `ChineseSimplified.isl`，页面用语在 `installer.iss` 的 `[Messages]`。
-- 旧的 `Installer/` 工程（`NovaSetup.exe`）不再用于客户端，只作为 `ServerSetup` 的共享源码保留。
+- 中文文案来自 `installer/ChineseSimplified.isl`，页面用语在 `installer/installer.iss` 的 `[Messages]`。
+- 旧的 `src/Installer/` 工程（`NovaSetup.exe`）不再用于客户端，只作为 `ServerSetup` 的共享源码保留。
 
-### Artk Server 安装向导（`ServerSetup/`）
+### Artk Server 安装向导（`src/ServerSetup/`）
 
 - 同样的路径 / 快捷方式 / 安装后打开选项，多一个**是否注册开机自启后台服务**（会提权创建计划任务 `ArtkServer` 并放行防火墙端口）。
 - 支持 `--silent [--installto <目录>] [--no-desktop] [--no-launch] [--service|--no-service]`。
 - packId 是独立的 `ArtkServer`，和客户端的 `NovaWorkbench` 不冲突；默认安装到 `%LOCALAPPDATA%\Artk Server`。
 
 ## 目录结构
+
+主程序文件都在 `src\ArtkTools\` 下（下表省略该前缀）：
 
 ```
 App.xaml(.cs)          应用入口 + 全局资源（配色、卡片/文字样式、深浅主题字典）
@@ -131,12 +136,12 @@ Views/
   ToolWindow           所有弹窗共用的外壳：自绘标题栏 + 图钉置顶 + 记住尺寸
   …                    （ProcessDetailView / SystemSettingsView / SystemInfoView / FileLocationsDialog /
                         PinyinVocabView / CommandConsoleDialog）
-installer.iss          Artk Tools 的 Inno Setup 6 安装脚本（和 tubatools 同款向导）
-ChineseSimplified.isl  Inno 安装向导的中文文案
-NovaServer/            Artk Server：WinUI 设置界面 + Kestrel 清单 API + 数据同步
-Installer/             旧的自定义安装向导源码（客户端已改用 Inno，只剩 ServerSetup 复用）
-ServerSetup/           Artk Server 安装向导（WinForms），多后台服务选项
-LinkGrabber/           已停用的旧直链工具工程，不参与构建，可删除
+installer/installer.iss      Artk Tools 的 Inno Setup 6 安装脚本（和 tubatools 同款向导）
+installer/ChineseSimplified.isl  Inno 安装向导的中文文案
+scripts/               构建 / 发布 / 推送脚本（build-installer / publish-server / publish-github-release / push-github）
+src/NovaServer/        Artk Server：WinUI 设置界面 + Kestrel 清单 API + 数据同步
+src/Installer/         旧的自定义安装向导源码（客户端已改用 Inno，只剩 ServerSetup 共用）
+src/ServerSetup/       Artk Server 安装向导（WinForms），多后台服务选项
 ```
 
 ## 软件页
