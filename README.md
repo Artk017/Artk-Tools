@@ -34,9 +34,10 @@ dotnet build src\ArtkTools\ArtkTools.csproj -c Debug -p:Platform=x64
 
 ## 打包成 exe 安装包
 
-双击根目录 `一键构建.bat`，选择 `2` 构建（选择 `1` 推送源码到 GitHub；带参数 `一键构建.bat 1.2.0` 可指定版本）。
-推送 GitHub 后会同时把当前提交镜像到 Gitee（`gitee.com/artk01337/artk-tools` 的 `master` 分支），
-令牌放在本机 `publish.json` 的 `giteeToken`（该文件已 gitignore）。
+双击根目录 `构建&推送.bat`，选择 `2` 构建（选择 `1` 推送源码；带参数如 `构建&推送.bat 1.2.0` 可指定版本）。
+推送配置（GitHub / Gitee 的推送地址、分支、账号、令牌、排除列表）全部放在本机 `publish.json`（已 gitignore）；
+`pushExclude` 里的 `dist`、`.screenshots`、`scripts`、`构建&推送.bat`、`publish.json`、`.gitignore` 不会被推送。
+推送 GitHub 后会同时把当前提交镜像到 Gitee。
 构建会先清理旧产物（`dist\app`、`dist\server`、`dist\release`、`dist\release-server`、`dist\setupgen`、`dist\serversetupgen`、`*-old-*`、`src\ServerSetup\payload`），再调用 `scripts\build-installer.ps1`：
 
 1. 自包含发布客户端到 `dist\app`（`--self-contained true`、`WindowsAppSDKSelfContained=true`）；

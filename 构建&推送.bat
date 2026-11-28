@@ -8,7 +8,7 @@ set "VERSION=%~1"
 echo ==========================================================
 echo   Artk Tools
 echo.
-echo   [1] Push changes to GitHub
+echo   [1] Push changes to GitHub + Gitee
 echo   [2] Build  (clean old files, then package)
 echo ==========================================================
 echo.
