@@ -46,7 +46,7 @@ internal sealed class GitHubPublisher
         _config = config;
 
         _http = new HttpClient { Timeout = TimeSpan.FromSeconds(180) };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd("ArtkTools-Server/1.0 (+https://github.com/Artk017/artk-data)");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd("ArtkTools-Server/1.0 (+https://github.com/Artk017/Artk-Tools)");
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
         _http.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
 
@@ -85,7 +85,7 @@ internal sealed class GitHubPublisher
         return token;
     }
 
-    /// <summary>解析 owner/repo：server.json 里写「owner/repo」，否则从 dataBaseUrl 里抠，最后兜底 Artk017/artk-data。</summary>
+    /// <summary>解析 owner/repo：server.json 里写「owner/repo」，否则从 dataBaseUrl 里抠，最后兜底 Artk017/Artk-Tools。</summary>
     private (string Owner, string Repo) Repo()
     {
         string raw = (_config.PublishRepo ?? string.Empty).Trim().Trim('/');
@@ -116,7 +116,7 @@ internal sealed class GitHubPublisher
             }
         }
 
-        return ("Artk017", "artk-data");
+        return ("Artk017", "Artk-Tools");
     }
 
     private string Tag()

@@ -89,7 +89,7 @@ public sealed class ServerConfig
     /// <summary>读接口是否也要密钥。默认要，免得光有地址就能把整份清单抓走。</summary>
     public bool RequireKeyForRead { get; set; } = true;
 
-    /// <summary>数据源根地址（GitHub Release 资产目录）。留空用内置的 artk-data 仓库。</summary>
+    /// <summary>数据源根地址（GitHub Release 资产目录）。留空用内置的 Artk-Tools 仓库。</summary>
     public string DataBaseUrl { get; set; } = "";
 
     /// <summary>数据源是私有仓库（或匿名被限流）时填 GitHub token；公开仓库留空即可。</summary>
@@ -101,7 +101,7 @@ public sealed class ServerConfig
     /// <summary>清单改动后是否自动发布回 GitHub Release（默认关；要用得先配 publishToken）。</summary>
     public bool AutoPublish { get; set; }
 
-    /// <summary>发布到哪个仓库，写「owner/repo」；留空则从 dataBaseUrl 里解析，再兜底 Artk017/artk-data。</summary>
+    /// <summary>发布到哪个仓库，写「owner/repo」；留空则从 dataBaseUrl 里解析，再兜底 Artk017/Artk-Tools。</summary>
     public string PublishRepo { get; set; } = "";
 
     /// <summary>发布到哪个 Release tag；留空则从 dataBaseUrl 里解析，再兜底 artk-tools。</summary>

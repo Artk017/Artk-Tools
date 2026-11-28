@@ -216,7 +216,7 @@ internal static class SettingsApi
 
                 if (repo.Length > 0 && !RepoOk(repo))
                 {
-                    errors.Add("仓库要写成 owner/repo，比如 Artk017/artk-data");
+                    errors.Add("仓库要写成 owner/repo，比如 Artk017/Artk-Tools");
                 }
                 else if (!repo.Equals(config.PublishRepo, StringComparison.Ordinal))
                 {

@@ -277,7 +277,7 @@
 
                                 <StackPanel Spacing="6">
                                     <TextBlock Text="数据源地址" Style="{StaticResource RowTitleStyle}" />
-                                    <TextBlock Text="留空使用默认的 Artk017/artk-data；改完要重启服务"
+                                    <TextBlock Text="留空使用默认的 Artk017/Artk-Tools；改完要重启服务"
                                                Style="{StaticResource RowHintStyle}" />
                                     <TextBox x:Name="DataBaseUrlBox"
                                              PlaceholderText="https://github.com/…/releases/download/artk-tools/" />
@@ -387,7 +387,7 @@
                                     </Grid.ColumnDefinitions>
                                     <StackPanel Spacing="6">
                                         <TextBlock Text="仓库" Style="{StaticResource RowTitleStyle}" />
-                                        <TextBox x:Name="RepoBox" PlaceholderText="Artk017/artk-data" />
+                                        <TextBox x:Name="RepoBox" PlaceholderText="Artk017/Artk-Tools" />
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" Spacing="6">
                                         <TextBlock Text="Release tag" Style="{StaticResource RowTitleStyle}" />

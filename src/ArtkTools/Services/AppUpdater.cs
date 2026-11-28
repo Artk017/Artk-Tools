@@ -20,7 +20,7 @@ namespace ArtkTools.Services;
 /// </summary>
 public static class AppUpdater
 {
-    private const string Repo = "Artk017/artk-data";
+    private const string Repo = "Artk017/Artk-Tools";
 
     /// <summary>版本清单地址，按顺序尝试；第一项是 Release 直链（不走 API，没有 60 次/小时限流）。</summary>
     private static readonly string[] ManifestUrls =

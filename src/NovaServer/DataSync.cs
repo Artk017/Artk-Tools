@@ -10,7 +10,7 @@ namespace NovaServer;
 internal static class DataSync
 {
     /// <summary>默认数据源：GitHub Release 资产（tag = artk-tools）。</summary>
-    public const string DefaultBaseUrl = "https://github.com/Artk017/artk-data/releases/download/artk-tools/";
+    public const string DefaultBaseUrl = "https://github.com/Artk017/Artk-Tools/releases/download/artk-tools/";
 
     /// <summary>本地文件名 ← 远端资产名（远端用的是英文名，本地保留中文名给旧接口 /data/{文件名} 用）。</summary>
     private static readonly (string Local, string Remote)[] Required =
@@ -50,7 +50,7 @@ internal static class DataSync
         }
 
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(90) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("ArtkTools-Server/1.0 (+https://github.com/Artk017/artk-data)");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("ArtkTools-Server/1.0 (+https://github.com/Artk017/Artk-Tools)");
 
         if (!string.IsNullOrWhiteSpace(config.DataToken))
         {
